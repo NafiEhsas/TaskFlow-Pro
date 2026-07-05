@@ -1,0 +1,90 @@
+ body {
+            background: gry;
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            width: 500px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 40px;
+            /* background-color: red; */
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 18px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 150px;
+            resize: none;
+        }
+
+        .colors {
+            margin-bottom: 25px;
+        }
+
+        .color {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .red {
+            background: red;
+            border: 3px solid white;
+        }
+
+        .yellow {
+            background: yellow;
+        }
+
+        .green {
+            background:green ;
+        }
+
+        .blue {
+            background:blue ;
+        }
+
+        .purple {
+            background: purple;
+        }
+
+        .orange {
+            background: orange;
+        }
+
+
+    .pink {
+            background: pink;
+        }
+
+        
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: #4d94ff;
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+
+        #desc{
+            height: 200px;
+            
+        }

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tasks</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="navBarStyles.css">
+    <link rel="stylesheet" href="tasks.css">
+</head>
+
+<body>
+    <header>
+        <div id="name-logo">
+            <h3 id="text">TaskFlow Pro</h3>
+        </div>
+        <div id="time" style="padding-right:50px;">--:--:--</div>
+    </header>
+    
+ <nav>
+        <ul>
+            <li>
+                <a href="./index.html">
+                    <i class="fas fa-house"></i>
+                    <small>
+                        Dashboard
+                    </small>
+                </a>
+            </li>
+
+            <li>
+                <a href="./tasks.html">
+                    <i class="fas fa-tasks"></i>
+                    <small>
+                        Tasks
+                    </small>
+                </a>
+            </li>
+            <li>
+               <a href="./note.html">
+                    <i class="fas fa-note-sticky"></i>
+                    <small>
+                        Notes
+                    </small>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div id="parentContainer">
+        <button id="newTaskBtn">Add new Task</button>
+        <div id="container">
+        <div id="newTaskBtnContainer">
+        </div>
+        <div id="taskContainer">
+            
+            <div id="tasks">
+                
+            </div>
+            
+            <div id="completedTasks">
+                
+            </div>
+            <div id="expiredtasks">
+                <h1>Expired Tasks</h1>
+            </div>
+        </div>
+    </div>
+    
+    <div id="addNewTaskContainer">
+        <h1 id="formTitle">New Task</h1>
+        <form action="" id="taskForm">
+            <input type="text" placeholder="title" id="titleInput" required>
+            <input type="text" placeholder="description" id="descInput" required>
+            <input type="date" id="dateInput" required>
+            <button id="addTaskBtn" >add</button>
+        </form>
+    </div>
+</div>
+</body>
+<script src="tasks.js"></script>
+
+</html>

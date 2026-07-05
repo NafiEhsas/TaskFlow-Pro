@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="navBarStyles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+        <div id="name-logo">
+            <h3 id="text">TaskFlow Pro</h3>
+        </div>
+        <div id="time" style="padding-right:50px;">--:--:--</div>
+    </header>
+    
+ <nav>
+        <ul>
+            <li>
+                <a href="./index.html">
+                    <i class="fas fa-house"></i>
+                    <small>
+                        Dashboard
+                    </small>
+                </a>
+            </li>
+
+            <li>
+                <a href="./tasks.html">
+                    <i class="fas fa-tasks"></i>
+                    <small>
+                        Tasks
+                    </small>
+                </a>
+            </li>
+            <li>
+               <a href="./note.html">
+                    <i class="fas fa-note-sticky"></i>
+                    <small>
+                        Notes
+                    </small>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="dashboard-header">
+            <h1 class="main-title">
+                <i class="fas fa-chart-pie"></i> 
+                Productivity Dashboard
+            </h1>
+            <p class="subtitle">Track your progress and manage your workflow</p>
+        </div>
+        
+        <div class="section-container">
+            <h2 class="section-title">
+                <i class="fas fa-chart-bar"></i> 
+                Quick Statistics
+            </h2>
+            <div id="numberOfDataContainer">
+                <div class="notification">
+                    <div class="notiglow"></div>
+                    <div class="notiborderglow"></div>
+                    <div class="notititle">Total Notes</div>
+                    <div class="notibody">
+                        <h1 id="allNotesContainer">0</h1>
+                    </div>
+                    <div class="notifooter">
+                        <i class="fas fa-sticky-note"></i> All created notes
+                    </div>
+                </div>
+
+                <div class="notification">
+                    <div class="notiglow"></div>
+                    <div class="notiborderglow"></div>
+                    <div class="notititle">Active Tasks</div>
+                    <div class="notibody">
+                        <h1 id="incompleteTasksContainer">0</h1>
+                    </div>
+                    <div class="notifooter">
+                        <i class="fas fa-tasks"></i> Pending completion
+                    </div>
+                </div>
+
+                <div class="notification">
+                    <div class="notiglow"></div>
+                    <div class="notiborderglow"></div>
+                    <div class="notititle">Completed Tasks</div>
+                    <div class="notibody">
+                        <h1 id="completedTasksContainer">0</h1>
+                    </div>
+                    <div class="notifooter">
+                        <i class="fas fa-check-circle"></i> Successfully done
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="section-container">
+            <h2 class="section-title">
+                <i class="fas fa-chart-line"></i> 
+                Visual Analytics
+            </h2>
+            <div id="graphs">
+                <div class="graph-card">
+                    <h3 class="graph-title">
+                        <i class="fas fa-pie-chart"></i> 
+                        Task Completion Overview
+                    </h3>
+                    <div class="graph-wrapper">
+                        <canvas id="myCharts"></canvas>
+                    </div>
+                </div>
+                
+                <div class="graph-card">
+                    <h3 class="graph-title">
+                        <i class="fas fa-calendar-week"></i> 
+                        Weekly Task Distribution
+                    </h3>
+                    <div class="graph-wrapper">
+                        <canvas id="myChartsTasks"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="section-container">
+            <h2 class="section-title">
+                <i class="fas fa-clock"></i> 
+                Upcoming Deadlines
+            </h2>
+            <div id="lessTimeToExpireTaskContainer" class="expiring-container">
+            </div>
+        </div>
+    </main>
+    
+</body>
+<script>
+    let allNotes = JSON.parse(localStorage.getItem("allNotes")) || []
+    let incompleteTasks = JSON.parse(localStorage.getItem("tasks")) || []
+    let myChart = document.querySelector("#myCharts")
+    let myChartTasks = document.querySelector("#myChartsTasks")
+    let allNotesContainer = document.querySelector("#allNotesContainer")
+    let incompleteTasksContainer = document.querySelector("#incompleteTasksContainer")
+    let completedTasks = JSON.parse(localStorage.getItem("completedTasks")) || []
+    let completedTasksContainer = document.querySelector("#completedTasksContainer")
+
+    incompleteTasksContainer.textContent = incompleteTasks.length
+    allNotesContainer.textContent = allNotes.length
+    completedTasksContainer.textContent = completedTasks.length
+
+    let lastWeekNotes = 0
+    let currentWeekNotes = 0
+    let date = new Date()
+    
+    function findTodayAndYesterdayNumberOfNotes(){
+        for(let i of allNotes){
+            let noteDate = new Date(i.date)
+            console.log(i.date)
+        }
+    }
+
+    findTodayAndYesterdayNumberOfNotes()
+    
+    new Chart(myChart, {
+        type: 'doughnut',
+        data: {
+            labels: ['Active Tasks', 'Completed Tasks'],
+            datasets: [{
+                label: 'Task Status',
+                data: [incompleteTasks.length, completedTasks.length],
+                backgroundColor: [
+                    'rgba(255, 159, 64, 0.8)',
+                    'rgba(46, 213, 115, 0.8)'
+                ],
+                borderColor: [
+                    'rgb(255, 159, 64)',
+                    'rgb(46, 213, 115)'
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        padding: 20,
+                        usePointStyle: true,
+                        font: {
+                            size: 14,
+                            family: "'Segoe UI', sans-serif"
+                        }
+                    }
+                },
+                title: {
+                    display: false
+                }
+            }
+        }
+    })
+
+    const counter = {
+        Sunday: 0,
+        Monday: 0,
+        Tuesday: 0,
+        Wednesday: 0,
+        Thursday: 0,
+        Friday: 0,
+        Saturday: 0,
+    }
+
+    let days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+    
+    for(let task of incompleteTasks){   
+        let newDate = new Date(task.date);
+        counter[days[newDate.getDay()]]++
+    }
+
+    new Chart(myChartTasks, {
+        type: 'bar',
+        data: {
+            labels: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+            datasets: [{
+                label: 'Tasks Due This Week',
+                data: [
+                    counter["Sunday"],
+                    counter["Monday"],
+                    counter["Tuesday"],
+                    counter["Wednesday"],
+                    counter["Thursday"],
+                    counter["Friday"],
+                    counter["Saturday"],
+                ],
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.7)',
+                    'rgba(54, 162, 235, 0.7)',
+                    'rgba(255, 206, 86, 0.7)',
+                    'rgba(75, 192, 192, 0.7)',
+                    'rgba(153, 102, 255, 0.7)',
+                    'rgba(255, 159, 64, 0.7)',
+                    'rgba(46, 213, 115, 0.7)'
+                ],
+                borderColor: [
+                    'rgb(255, 99, 132)',
+                    'rgb(54, 162, 235)',
+                    'rgb(255, 206, 86)',
+                    'rgb(75, 192, 192)',
+                    'rgb(153, 102, 255)',
+                    'rgb(255, 159, 64)',
+                    'rgb(46, 213, 115)'
+                ],
+                borderWidth: 2,
+                borderRadius: 8,
+                borderSkipped: false,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1,
+                        font: {
+                            size: 12
+                        }
+                    },
+                    grid: {
+                        display: true,
+                        color: 'rgba(0, 0, 0, 0.05)'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    })
+
+    let today = date.getDate()
+    let month = date.getMonth()
+    let year = date.getFullYear()
+
+    for (const task of incompleteTasks) {
+        let taskExpireDate = new Date(task.date)
+        if(month == taskExpireDate.getMonth() && year == taskExpireDate.getFullYear() && today === taskExpireDate.getDate()-1){
+            console.log(task)
+        } 
+    }
+
+    let lessTimeToExpireTaskContainer = document.querySelector("#lessTimeToExpireTaskContainer")
+
+    let tomorrow = new Date()
+    tomorrow.setDate(tomorrow.getDate() + 1)
+
+    let yyyy = tomorrow.getFullYear()
+    let mm = String(tomorrow.getMonth() + 1).padStart(2, '0')
+    let dd = String(tomorrow.getDate()).padStart(2, '0')
+    let tomorrowStr = `${yyyy}-${mm}-${dd}`
+
+    let expiringHtml = ``
+    let hasExpiringTasks = false
+    let expiringTasksHTML = ``
+
+    for (const task of incompleteTasks) {
+        if (task.date === tomorrowStr) {
+            hasExpiringTasks = true
+            expiringTasksHTML += `
+                <div class="expiring-card">
+                    <div class="expiring-icon">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div class="expiring-details">
+                        <h3 class="expiring-title">${task.title}</h3>
+                        <p class="expiring-date"><i class="far fa-calendar-alt"></i> ${task.date}</p>
+                        <p class="expiring-desc">${task.desc || 'No description'}</p>
+                    </div>
+                </div>
+            `
+        } 
+    }
+
+    if (hasExpiringTasks) {
+        expiringHtml = `
+            <div class="expiring-alert">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>You have ${expiringTasksHTML.split('expiring-card').length - 1} task(s) due tomorrow!</span>
+            </div>
+            <div class="expiring-cards-grid">
+                ${expiringTasksHTML}
+            </div>
+        `
+    } else {
+        expiringHtml = `
+            <div class="expiring-success">
+                <i class="fas fa-check-circle"></i>
+                <div>
+                    <h3>All Clear!</h3>
+                    <p>No tasks are expiring tomorrow. Great job staying on top of things!</p>
+                </div>
+            </div>
+        `
+    }
+
+    lessTimeToExpireTaskContainer.innerHTML = expiringHtml
+
+    function updateClock() {
+        const now = new Date();
+        document.querySelector("#time").textContent = now.toLocaleTimeString('en-US', { hour12: false });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+</script>
+</html>

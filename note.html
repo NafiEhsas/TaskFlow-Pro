@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Notes - Management App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="navBarStyles.css">
+    <link rel="stylesheet" href="note.css">
+</head>
+<body>
+    <header>
+        <div id="name-logo">
+            <h3 id="text">TaskFlow Pro</h3>
+        </div>
+        <div id="time" style="padding-right:50px;">--:--:--</div>
+    </header>
+    
+ <nav>
+        <ul>
+            <li>
+                <a href="./index.html">
+                    <i class="fas fa-house"></i>
+                    <small>
+                        Dashboard
+                    </small>
+                </a>
+            </li>
+
+            <li>
+                <a href="./tasks.html">
+                    <i class="fas fa-tasks"></i>
+                    <small>
+                        Tasks
+                    </small>
+                </a>
+            </li>
+            <li>
+               <a href="./note.html">
+                    <i class="fas fa-note-sticky"></i>
+                    <small>
+                        Notes
+                    </small>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <div id="searchContainer">
+            <input type="text" placeholder="search..." id="searchInput">
+        </div>
+     
+        <aside>
+            <i class="fa fa-pen" id="editModePen"></i>
+            <i class="fa fa-trash" id="deletedNotesBtn"></i>
+            <i class="fa fa-heart" id="favoriteNotesBtn"></i>
+        </aside>
+        
+        <div id="notesView">
+            <h1></h1>
+            <div id="notesContainer"></div>
+        </div>
+
+        <div id="createNoteContainer" style="display: none;">
+            <div class="card">
+                <input type="text" placeholder="Title" id="noteTitleInput">
+                <textarea placeholder="Description" id="desc"></textarea>
+                <div class="colors">
+
+    <span class="color" style="background:#ffffff;border:1px solid #ccc;" onclick="addNewNoteColor('#ffffff','#000000')" title="White"></span>
+
+    <span class="color" style="background:#f8fafc;" onclick="addNewNoteColor('#f8fafc','#000000')" title="Light Gray"></span>
+
+    <span class="color" style="background:#fef3c7;" onclick="addNewNoteColor('#fef3c7','#000000')" title="Cream"></span>
+
+    <span class="color" style="background:#fde68a;" onclick="addNewNoteColor('#fde68a','#000000')" title="Yellow"></span>
+
+    <span class="color" style="background:#fb923c;" onclick="addNewNoteColor('#fb923c','#ffffff')" title="Orange"></span>
+
+    <span class="color" style="background:#ef4444;" onclick="addNewNoteColor('#ef4444','#ffffff')" title="Red"></span>
+
+    <span class="color" style="background:#991b1b;" onclick="addNewNoteColor('#991b1b','#ffffff')" title="Dark Red"></span>
+
+    <span class="color" style="background:#22c55e;" onclick="addNewNoteColor('#22c55e','#ffffff')" title="Green"></span>
+
+    <span class="color" style="background:#166534;" onclick="addNewNoteColor('#166534','#ffffff')" title="Dark Green"></span>
+
+    <span class="color" style="background:#84cc16;" onclick="addNewNoteColor('#84cc16','#000000')" title="Lime"></span>
+
+    <span class="color" style="background:#06b6d4;" onclick="addNewNoteColor('#06b6d4','#ffffff')" title="Cyan"></span>
+
+    <span class="color" style="background:#0f766e;" onclick="addNewNoteColor('#0f766e','#ffffff')" title="Teal"></span>
+
+    <span class="color" style="background:#3b82f6;" onclick="addNewNoteColor('#3b82f6','#ffffff')" title="Blue"></span>
+
+    <span class="color" style="background:#1d4ed8;" onclick="addNewNoteColor('#1d4ed8','#ffffff')" title="Royal Blue"></span>
+
+    <span class="color" style="background:#312e81;" onclick="addNewNoteColor('#312e81','#ffffff')" title="Indigo"></span>
+
+    <span class="color" style="background:#8b5cf6;" onclick="addNewNoteColor('#8b5cf6','#ffffff')" title="Purple"></span>
+
+    <span class="color" style="background:#ec4899;" onclick="addNewNoteColor('#ec4899','#ffffff')" title="Pink"></span>
+
+    <span class="color" style="background:#7c3aed;" onclick="addNewNoteColor('#7c3aed','#ffffff')" title="Violet"></span>
+
+    <span class="color" style="background:#78716c;" onclick="addNewNoteColor('#78716c','#ffffff')" title="Stone"></span>
+
+    <span class="color" style="background:#1f2937;" onclick="addNewNoteColor('#1f2937','#ffffff')" title="Dark Gray"></span>
+
+    <span class="color" style="background:#000000;" onclick="addNewNoteColor('#000000','#ffffff')" title="Black"></span>
+
+</div>
+                <button id="createNoteBtn">Add Note</button>
+            </div>
+        </div>
+    </main>
+    
+    <script src="./note.js"></script>
+</body>
+</html>
